@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bases — Vacation Finance Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">⚔️ Bases</h1>
+        <p class="tagline">Vacation Finance Planner</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Trip Setup Card -->
+      <section class="card trip-setup">
+        <h2 class="card-title">🗺️ Trip Details</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" placeholder="Where are you going?">
+          </div>
+          <div class="form-group">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="travelers" min="1" value="1">
+          </div>
+          <div class="form-group">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date">
+          </div>
+          <div class="form-group">
+            <label for="end-date">End Date</label>
+            <input type="date" id="end-date">
+          </div>
+        </div>
+        <div class="trip-summary" id="trip-summary"></div>
+      </section>
+
+      <!-- Budget Overview Card -->
+      <section class="card budget-overview">
+        <h2 class="card-title">💰 Budget Overview</h2>
+        <div class="budget-stats">
+          <div class="stat">
+            <span class="stat-label">Total Budget</span>
+            <span class="stat-value" id="total-budget">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Spent</span>
+            <span class="stat-value" id="total-spent">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-value" id="total-remaining">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Per Person</span>
+            <span class="stat-value" id="per-person">$0</span>
+          </div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="budget-progress"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0% spent</span>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="card categories">
+        <h2 class="card-title">📊 Budget Categories</h2>
+        <div class="categories-list" id="categories-list">
+          <!-- Categories will be rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Add Expense -->
+      <section class="card add-expense">
+        <h2 class="card-title">➕ Add Expense</h2>
+        <form id="expense-form" class="expense-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-category">Category</label>
+              <select id="expense-category">
+                <option value="transportation">✈️ Transportation</option>
+                <option value="accommodation">🏨 Accommodation</option>
+                <option value="food">🍽️ Food & Dining</option>
+                <option value="activities">🎢 Activities</option>
+                <option value="shopping">🛍️ Shopping</option>
+                <option value="misc">🆘 Miscellaneous</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="expense-amount">Amount ($)</label>
+              <input type="number" id="expense-amount" min="0" step="0.01" placeholder="0.00" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="expense-desc">Description</label>
+            <input type="text" id="expense-desc" placeholder="What was this for?">
+          </div>
+          <button type="submit" class="btn btn-primary">Add Expense</button>
+        </form>
+      </section>
+
+      <!-- Recent Expenses -->
+      <section class="card recent-expenses">
+        <h2 class="card-title">📝 Recent Expenses</h2>
+        <div class="expenses-list" id="expenses-list">
+          <p class="empty-state">No expenses yet. Add your first one above!</p>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="card actions">
+        <button class="btn btn-secondary" id="export-btn">📥 Export Data</button>
+        <button class="btn btn-danger" id="reset-btn">🗑️ Reset All</button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with ⚔️ by <strong>Martyrius</strong> — Brethren of Thermopylae</p>
+      <p class="motto">"Few stood against many"</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
